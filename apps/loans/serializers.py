@@ -123,7 +123,7 @@ class ReturnSerializer(serializers.Serializer):
         loan = getattr(self, "_loan", None)
         if not loan:
             loan = Loan.objects.get(pk=attrs["loan_id"])
-        
+
         user = self.context["request"].user
 
         if loan.user != user and not user.is_staff:
@@ -152,7 +152,7 @@ class ReturnSerializer(serializers.Serializer):
             # Fallback if _loan not set
             loan_id = self.validated_data["loan_id"]
             loan = Loan.objects.get(pk=loan_id)
-        
+
         loan.returned_date = timezone.now()
         loan.save()
 

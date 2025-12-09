@@ -36,7 +36,9 @@ class BorrowBookView(APIView):
         ),
         responses={
             201: LoanSerializer,
-            400: openapi.Response("Bad Request - Book not available or already borrowed"),
+            400: openapi.Response(
+                "Bad Request - Book not available or already borrowed"
+            ),
         },
     )
     def post(self, request):

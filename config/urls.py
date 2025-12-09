@@ -29,11 +29,9 @@ if settings.DEBUG:
 urlpatterns = [
     # Admin
     path("admin/", admin.site.urls),
-
     # Authentication (JWT)
     path("api/auth/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
     path("api/auth/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
-
     # Apps
     path("api/auth/", include("apps.users.urls")),
     path("api/books/", include("apps.books.urls")),
@@ -43,6 +41,10 @@ urlpatterns = [
 # Add Swagger routes only in DEBUG mode
 if settings.DEBUG:
     urlpatterns += [
-        path("swagger/", schema_view.with_ui("swagger", cache_timeout=0), name="swagger-ui"),
+        path(
+            "swagger/",
+            schema_view.with_ui("swagger", cache_timeout=0),
+            name="swagger-ui",
+        ),
         path("redoc/", schema_view.with_ui("redoc", cache_timeout=0), name="redoc"),
     ]
